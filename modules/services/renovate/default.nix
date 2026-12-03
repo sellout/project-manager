@@ -14,17 +14,21 @@ in {
       type = lib.types.attrsOf lib.types.anything;
       default = {};
       description = ''
-        Configuration written to {file}`$PROJECT_ROOT/renovate.json`.
-        See <https://docs.renovatebot.com/> for documentation.
+        Configuration written to {file}`renovate.json`. If GitHub is enabled and
+        {var}`services.renovate.forkProcessing` _isn’t_ enabled, this is in
+        {file}`$PROJECT_ROOT/.github/`, otherwise it’s in {file}`$PROJECT_ROOT/`
+        directly. See <https://docs.renovatebot.com/> for documentation.
       '';
     };
   };
 
   config = lib.mkIf cfg.enable (let
     ## Renovate looks in multiple places for the configuration, so, when
-    ## possible, we hide it in a directory that will already exist.
+    ## possible, we hide it in a directory that will already exist. But on a
+    ## fork, Renovate only reads `forkProcessing` from a root `renovate.json`
+    ## (https://docs.renovatebot.com/configuration-options/#forkprocessing).
     location =
-      if config.services.github.enable
+      if config.services.github.enable && cfg.settings.forkProcessing or null != "enabled"
       then ".github"
       else ".";
   in {

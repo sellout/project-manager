@@ -93,6 +93,7 @@ in {
             "modules/services/github/tests/branch-protection/settings.yml"
             "modules/services/github/tests/paid-plan/settings.yml"
             "modules/services/github/tests/settings/settings.yml"
+            "modules/services/renovate/tests/github-fork/renovate.json"
             "modules/services/renovate/tests/simple/renovate.json"
           ];
           shellcheck = {inherit includes;};
