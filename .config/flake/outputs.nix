@@ -93,7 +93,7 @@ in
         inherit (releaseInfo) release isReleaseBranch;
       };
     in
-      localPackages pkgs
+      builtins.mapAttrs (_: pkgs.checkedDrv) (localPackages pkgs)
       // {
         default = self.packages.${system}.${pname};
         docs-html = docs.manual.html;
