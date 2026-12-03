@@ -56,6 +56,7 @@
     nixpkgs-24_11.url = "github:NixOS/nixpkgs/release-24.11";
     nixpkgs-25_05.url = "github:NixOS/nixpkgs/release-25.05";
     nixpkgs-25_11.url = "github:NixOS/nixpkgs/release-25.11";
+    nixpkgs-26_05.url = "github:NixOS/nixpkgs/release-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     treefmt-nix = {

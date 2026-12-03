@@ -10,6 +10,7 @@
   nixpkgs-24_11,
   nixpkgs-25_05,
   nixpkgs-25_11,
+  nixpkgs-26_05,
   nixpkgs-unstable,
   self,
   systems,
@@ -186,8 +187,9 @@ in
         // checksWith nixpkgs-24_11 (_: _: {})
         // checksWith nixpkgs-25_05 (_: _: {})
         // checksWith nixpkgs-25_11 (_: _: {})
+        // checksWith nixpkgs-26_05 (_: _: {})
         ## This is covered by the version used to build Project Manager
-        # // checksWith nixpkgs-26_05 (_: _: {})
+        # // checksWith nixpkgs-26_11 (_: _: {})
         // checksWith nixpkgs-unstable (_: _: {})
         ## TODO: Run tests against all support Nixpkgs versions.
         // {

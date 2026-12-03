@@ -454,8 +454,9 @@ in {
           "25.05" = ["0.7"];
           "25.11" = ["0.7"];
           "26.05" = ["0.7"];
-          ## NB: These versions are only “supported” on unstable, not 26.11.
           "26.11" = ["0.7"];
+          ## NB: These versions are only “supported” on unstable, not 27.05.
+          "27.05" = ["0.7"];
         };
       pmRelease = cfg.version.release;
       nixpkgsRelease = lib.trivial.release;

@@ -17,8 +17,9 @@
     "24_11"
     "25_05"
     "25_11"
-    "26_05" # tested, but covered by the Project Manager build
-    "26_11"
+    "26_05"
+    "26_11" # tested, but covered by the Project Manager build
+    "27_05"
   ];
 in {
   imports = [
