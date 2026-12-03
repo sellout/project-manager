@@ -116,10 +116,12 @@ in {
       excludes = [
         "*.bash"
         "*.css"
+        "*.py"
         "*.scss"
         "*.xml" # TODO: Remove this once we get the XSL transform working.
         "./docs/manual/manpage-urls.json"
         "./docs/project-manager.1"
+        "./docs/project-configuration-nix-footer.5"
         "./docs/project-configuration-nix-header.5"
         "./project-manager/project-manager"
         "./project-manager/completion.fish"
@@ -127,6 +129,8 @@ in {
         "./modules/programs/git/tests/repository-references/config"
         "./modules/programs/git/tests/settings/git/config"
         "./modules/programs/git/tests/settings/gitignore"
+        ## Golden files for tests.
+        "*/tests/*.json"
       ];
       vocab.${config.project.name}.accept = [
         "alejandra"

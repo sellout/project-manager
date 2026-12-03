@@ -19,29 +19,29 @@ request](https://help.github.com/articles/creating-a-pull-request/).
 Assuming your clone is at `$HOME/devel/project-manager` then you can make
 the `project-manager` command use it by either
 
-1.  overriding the default path by using the `-I` command line option:
+1. overriding the default path by using the `-I` command line option:
 
-    ```shell
-    $ project-manager -I project-manager=$HOME/devel/project-manager
-    ```
+   ```shell
+   $ project-manager -I project-manager=$HOME/devel/project-manager
+   ```
 
-    or, if using [flakes](#sec-flakes-standalone):
+   or, if using [flakes](#sec-flakes-standalone):
 
-    ```shell
-    $ project-manager --override-input project-manager ~/devel/project-manager
-    ```
+   ```shell
+   $ project-manager --override-input project-manager ~/devel/project-manager
+   ```
 
-    or
+   or
 
-2.  changing the default path by ensuring your configuration includes
+2. changing the default path by ensuring your configuration includes
 
-    ```nix
-    programs.project-manager.enable = true;
-    programs.project-manager.path = "$HOME/devel/project-manager";
-    ```
+   ```nix
+   programs.project-manager.enable = true;
+   programs.project-manager.path = "$HOME/devel/project-manager";
+   ```
 
-    and running `project-manager switch` to activate the change.
-    Afterward, `project-manager build` and `project-manager switch` will use
-    your cloned repository.
+   and running `project-manager switch` to activate the change.
+   Afterward, `project-manager build` and `project-manager switch` will use
+   your cloned repository.
 
 The first option is good if you only temporarily want to use your clone.

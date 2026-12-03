@@ -133,8 +133,10 @@ in
                 gnome2 = {};
                 ## The style versions end up in the generated .vale.ini, which
                 ## has to match across Nixpkgs versions. This also provides
-                ## them before Nixpkgs 24.05, which has no `valeStyles`.
-                inherit (pkgs) valeStyles;
+                ## them before Nixpkgs 24.05, which has no `valeStyles`. Vale
+                ## itself has to come along, since older Vales can’t parse the
+                ## newer styles’ regular expressions.
+                inherit (pkgs) vale valeStyles;
               })
               overlay
             ]))
