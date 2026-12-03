@@ -154,9 +154,7 @@ in {
   };
 
   ## publishing
-  services.github.settings.repository = {
-    homepage = "https://sellout.github.io/${config.project.name}";
-    private = false;
-    topics = ["development" "nix-flakes"];
-  };
+  services.github.settings.repository.homepage = "https://sellout.github.io/${config.project.name}";
+  services.github.settings.repository.private = false;
+  services.github.settings.repository.topics = ["development" "nix-flakes"];
 }

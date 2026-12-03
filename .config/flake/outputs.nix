@@ -25,7 +25,7 @@
   releaseInfo = import ../../release.nix;
 
   localPackages = pkgs: {
-    project-manager = pkgs.callPackage ../../project-manager {
+    "${pname}" = pkgs.callPackage ../../project-manager {
       inherit (releaseInfo) release;
     };
   };
@@ -68,11 +68,10 @@ in
       builtins.listToAttrs
       (builtins.map
         (flaky.lib.homeConfigurations.example self
-          [({pkgs, ...}: {home.packages = [pkgs.project-manager];})])
+          [({pkgs, ...}: {home.packages = [pkgs.${pname}];})])
         supportedSystems);
   }
-  // flake-utils.lib.eachSystem supportedSystems
-  (system: let
+  // flake-utils.lib.eachSystem supportedSystems (system: let
     projectConfigurationsFor = pkgs:
       flaky.lib.projectConfigurations.nix {
         inherit pkgs self supportedSystems;
@@ -95,7 +94,7 @@ in
     in
       localPackages pkgs
       // {
-        default = self.packages.${system}.project-manager;
+        default = self.packages.${system}.${pname};
         docs-html = docs.manual.html;
         docs-json = docs.options.json;
         docs-manpages = docs.manPages;
@@ -105,13 +104,7 @@ in
 
     devShells =
       self.projectConfigurations.${system}.devShells
-      // {
-        default = pkgs.mkShell {
-          inputsFrom =
-            [self.devShells.${system}.project-manager]
-            ++ builtins.attrValues self.packages.${system};
-        };
-      };
+      // {default = flaky.lib.devShells.default system self [] "";};
 
     checks = let
       checksWith = nixpkgs: overlay:

@@ -1,5 +1,5 @@
 {
-  description = "A configuration for managing flake-based projects.";
+  description = "Home Manager, but for repos.";
 
   nixConfig = {
     allow-import-from-derivation = false;
