@@ -40,13 +40,19 @@ in rec {
 
         target = mkOption {
           type = types.str;
+          ## Always store the canonicalized path.
           apply = p: let
             absPath =
               if hasPrefix "/" p
               then p
               else "${basePath}/${p}";
+            target =
+              pm.path.subpath.canonical
+              (removePrefix (projectDirectory + "/") absPath);
           in
-            removePrefix (projectDirectory + "/") absPath;
+            if target == "."
+            then throw "`${opt}.\"${name}\".target` is the project root, which can’t be a file."
+            else target;
           defaultText = lib.literalMD "name";
           description = ''
             Path to target file relative to ${basePathDesc}.

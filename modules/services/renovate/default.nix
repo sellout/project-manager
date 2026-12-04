@@ -27,17 +27,22 @@ in {
     ## possible, we hide it in a directory that will already exist. But on a
     ## fork, Renovate only reads `forkProcessing` from a root `renovate.json`
     ## (https://docs.renovatebot.com/configuration-options/#forkprocessing).
-    location =
-      if config.services.github.enable && cfg.settings.forkProcessing or null != "enabled"
-      then ".github"
-      else ".";
+    target =
+      (
+        if
+          config.services.github.enable
+          && cfg.settings.forkProcessing or null != "enabled"
+        then ".github/"
+        else ""
+      )
+      + "renovate.json";
   in {
     programs.vale.excludes = let
-      file = config.project.file."${location}/renovate.json";
+      file = config.project.file.${target};
     in
       lib.optional file.in-worktree "./${file.target}";
 
-    project.file."${location}/renovate.json".text = lib.pm.generators.toJSON {} ({
+    project.file.${target}.text = lib.pm.generators.toJSON {} ({
         "$schema" = "https://docs.renovatebot.com/renovate-schema.json";
         extends = ["config:recommended"];
         nix.enabled = true;
