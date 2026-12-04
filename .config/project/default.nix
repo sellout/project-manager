@@ -17,8 +17,9 @@
     "24_11"
     "25_05"
     "25_11"
-    "26_05" # tested, but covered by the Project Manager build
-    "26_11"
+    "26_05"
+    "26_11" # tested, but covered by the Project Manager build
+    "27_05"
   ];
 in {
   imports = [
@@ -115,10 +116,12 @@ in {
       excludes = [
         "*.bash"
         "*.css"
+        "*.py"
         "*.scss"
         "*.xml" # TODO: Remove this once we get the XSL transform working.
         "./docs/manual/manpage-urls.json"
         "./docs/project-manager.1"
+        "./docs/project-configuration-nix-footer.5"
         "./docs/project-configuration-nix-header.5"
         "./project-manager/project-manager"
         "./project-manager/completion.fish"
@@ -126,6 +129,8 @@ in {
         "./modules/programs/git/tests/repository-references/config"
         "./modules/programs/git/tests/settings/git/config"
         "./modules/programs/git/tests/settings/gitignore"
+        ## Golden files for tests.
+        "*/tests/*.json"
       ];
       vocab.${config.project.name}.accept = [
         "alejandra"
@@ -154,9 +159,7 @@ in {
   };
 
   ## publishing
-  services.github.settings.repository = {
-    homepage = "https://sellout.github.io/${config.project.name}";
-    private = false;
-    topics = ["development" "nix-flakes"];
-  };
+  services.github.settings.repository.homepage = "https://sellout.github.io/${config.project.name}";
+  services.github.settings.repository.private = false;
+  services.github.settings.repository.topics = ["development" "nix-flakes"];
 }

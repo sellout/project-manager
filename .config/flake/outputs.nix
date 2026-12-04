@@ -10,6 +10,7 @@
   nixpkgs-24_11,
   nixpkgs-25_05,
   nixpkgs-25_11,
+  nixpkgs-26_05,
   nixpkgs-unstable,
   self,
   systems,
@@ -25,7 +26,7 @@
   releaseInfo = import ../../release.nix;
 
   localPackages = pkgs: {
-    project-manager = pkgs.callPackage ../../project-manager {
+    "${pname}" = pkgs.callPackage ../../project-manager {
       inherit (releaseInfo) release;
     };
   };
@@ -68,11 +69,10 @@ in
       builtins.listToAttrs
       (builtins.map
         (flaky.lib.homeConfigurations.example self
-          [({pkgs, ...}: {home.packages = [pkgs.project-manager];})])
+          [({pkgs, ...}: {home.packages = [pkgs.${pname}];})])
         supportedSystems);
   }
-  // flake-utils.lib.eachSystem supportedSystems
-  (system: let
+  // flake-utils.lib.eachSystem supportedSystems (system: let
     projectConfigurationsFor = pkgs:
       flaky.lib.projectConfigurations.nix {
         inherit pkgs self supportedSystems;
@@ -93,9 +93,9 @@ in
         inherit (releaseInfo) release isReleaseBranch;
       };
     in
-      localPackages pkgs
+      builtins.mapAttrs (_: pkgs.checkedDrv) (localPackages pkgs)
       // {
-        default = self.packages.${system}.project-manager;
+        default = self.packages.${system}.${pname};
         docs-html = docs.manual.html;
         docs-json = docs.options.json;
         docs-manpages = docs.manPages;
@@ -105,13 +105,7 @@ in
 
     devShells =
       self.projectConfigurations.${system}.devShells
-      // {
-        default = pkgs.mkShell {
-          inputsFrom =
-            [self.devShells.${system}.project-manager]
-            ++ builtins.attrValues self.packages.${system};
-        };
-      };
+      // {default = flaky.lib.devShells.default system self [] "";};
 
     checks = let
       checksWith = nixpkgs: overlay:
@@ -139,8 +133,10 @@ in
                 gnome2 = {};
                 ## The style versions end up in the generated .vale.ini, which
                 ## has to match across Nixpkgs versions. This also provides
-                ## them before Nixpkgs 24.05, which has no `valeStyles`.
-                inherit (pkgs) valeStyles;
+                ## them before Nixpkgs 24.05, which has no `valeStyles`. Vale
+                ## itself has to come along, since older Vales can’t parse the
+                ## newer styles’ regular expressions.
+                inherit (pkgs) vale valeStyles;
               })
               overlay
             ]))
@@ -193,8 +189,9 @@ in
         // checksWith nixpkgs-24_11 (_: _: {})
         // checksWith nixpkgs-25_05 (_: _: {})
         // checksWith nixpkgs-25_11 (_: _: {})
+        // checksWith nixpkgs-26_05 (_: _: {})
         ## This is covered by the version used to build Project Manager
-        # // checksWith nixpkgs-26_05 (_: _: {})
+        # // checksWith nixpkgs-26_11 (_: _: {})
         // checksWith nixpkgs-unstable (_: _: {})
         ## TODO: Run tests against all support Nixpkgs versions.
         // {
