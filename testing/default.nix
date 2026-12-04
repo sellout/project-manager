@@ -166,6 +166,7 @@ in
         [
           # keep-sorted start
           ../modules/files
+          ../modules/lib
           # ../modules/lib/generators
           ../modules/lib/types
           # ../modules/project-environment
